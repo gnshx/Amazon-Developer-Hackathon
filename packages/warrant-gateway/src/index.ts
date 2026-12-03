@@ -21,7 +21,8 @@ if (process.argv[1]?.endsWith("index.js") || process.argv[1]?.endsWith("index.ts
   const repo = new WarrantRepository(DB_PATH);
   const { app } = createGatewayApp({ repo, port: PORT });
 
-  app.listen(PORT, () => {
+  const host = process.env.WARRANT_DEMO_ADMIN_MODE === "1" ? "127.0.0.1" : "0.0.0.0";
+  app.listen(PORT, host, () => {
     console.log(`[Warrant Gateway] Listening on http://localhost:${PORT}`);
     console.log(`[Warrant Gateway] MCP endpoint: http://localhost:${PORT}/mcp`);
     console.log(`[Warrant Gateway] Admin API:    http://localhost:${PORT}/admin`);

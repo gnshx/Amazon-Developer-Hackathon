@@ -7,8 +7,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "test:siege": "tsx src/cli.ts --target http://localhost:8000/mcp --admin http://localhost:8000/admin",
-    "test": "vitest run"
+    "test:siege": "WARRANT_DEMO_ADMIN_MODE=1 tsx src/cli.ts --target http://localhost:8000/mcp --admin http://localhost:8000/admin",
+    "test": "WARRANT_DEMO_ADMIN_MODE=1 vitest run"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.6.0",

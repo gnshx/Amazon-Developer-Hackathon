@@ -3,6 +3,7 @@ import { WarrantRepository } from "../storage/db.js";
 import { ApprovalService } from "../approval/service.js";
 import { IdempotencyService } from "../idempotency/service.js";
 import { createAdminRouter } from "../admin/routes.js";
+import { requireAdminCredential } from "../admin/auth.js";
 import { evaluatePolicy, isToolInScope } from "../policy/engine.js";
 import { canonicalSha256 } from "../crypto/canonical.js";
 import { Grant, Plan, PlanAction } from "../types.js";
@@ -55,7 +56,7 @@ export function createGatewayApp(options: GatewayServerOptions = {}) {
   app.use(createDemoOAuthRouter(repo));
 
   // Mount Out-of-band Admin Channel (Inaccessible to agent via MCP)
-  app.use("/admin", createAdminRouter(repo, approvalService, sagaOrchestrator, receiptService));
+  app.use("/admin", requireAdminCredential, createAdminRouter(repo, approvalService, sagaOrchestrator, receiptService));
 
   // Provider Control & Verification API (For adversarial harness & testing)
   app.post("/admin/providers/:name/fault", (req: Request, res: Response) => {

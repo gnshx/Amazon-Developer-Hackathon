@@ -11,7 +11,7 @@
     "prepare": "npm --workspace=@warrant/gateway run build && npm --workspace=@warrant/siege run build",
     "test": "npm run --workspaces --if-present test && tsx scripts/check-claims.ts",
     "test:siege": "npm --workspace=packages/warrant-siege run test:siege",
-    "test:mutation": "tsx scripts/test-mutation.ts",
+    "test:mutation": "WARRANT_DEMO_ADMIN_MODE=1 tsx scripts/test-mutation.ts",
     "test:bedrock": "tsx scripts/test-bedrock-live.ts",
     "check:bedrock-models": "tsx scripts/check-bedrock-models.ts",
     "audit:verify": "tsx packages/warrant-gateway/scripts/verify-audit.ts",
@@ -23,7 +23,7 @@
     "test:compare": "tsx scripts/test-naive-comparison.ts",
     "check:alexa-tooling": "tsx scripts/check-alexa-tooling.ts",
     "check:claims": "tsx scripts/check-claims.ts",
-    "dev": "npm run --workspaces --parallel --if-present dev",
+    "dev": "WARRANT_DEMO_ADMIN_MODE=1 npm run --workspaces --parallel --if-present dev",
     "lint": "npm run --workspaces --if-present lint"
   },
   "keywords": [
