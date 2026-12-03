@@ -58,6 +58,8 @@
 
 ## Updated Hackathon Timeline & Daily Gates (Oct 17 – Oct 23)
 
+**3 December 2026 portfolio audit:** Added a fail-closed admin credential gate and two regression tests. Node 22 build and 66 gateway tests passed; a separate local siege run passed 11/11. The browser admin workflow still requires a backend session proxy before protected public use. Evidence and limits: `docs/JTP_EVALUATION.md`.
+
 - [x] **Milestone 0 (Oct 17):** Core Gateway, Siege Harness (S1–S8), Mutation Test (`npm run test:mutation`), Fictional Names, Fresh Clone (11s).
 - [x] **Milestone 1 (Oct 18):** Signed Action Receipts (Ed25519) + `npm run receipt:verify` CLI + UI verify modal + Scenario S9.
 - [x] **Milestone 2 (Oct 19):** Undo Window (8s grace hold) + `POST /admin/plans/:id/undo` + UI Cancel button + Scenario S10.

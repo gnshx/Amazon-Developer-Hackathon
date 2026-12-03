@@ -1,5 +1,7 @@
 # Warrant
 
+**Portfolio security audit:** [Admin API authorization, local tests and deployment limits](docs/JTP_EVALUATION.md). Production admin routes now require a server-held credential. The browser demo is a loopback-only simulation and is not a protected public approval portal.
+
 A safety layer for voice agents that act in the real world: limits you set, approval tied to the exact action, no double-charges, automatic rollback, and receipts anyone can verify.
 
 Built for the Amazon Developer Hackathon, Alexa+ track. [Watch Demo Video (YouTube)](https://youtu.be/OY3wq0Rrdk4) · [Video Script](docs/DEMO_SCRIPT.md)

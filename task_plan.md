@@ -108,6 +108,7 @@ See detailed daily checklist: [`docs/EXECUTION_CHECKLIST.md`](file:///home/gojo/
 | Sandbox not available with IDE command terminal | 1 | Enabled `BypassSandbox: true` for local terminal operations |
 
 ## Notes
+- **3 December 2026 follow-up:** Admin authentication boundary implemented on an isolated feature branch. Local Node 22 build, gateway tests and siege checks passed. Protected public approval UI remains pending a backend session proxy; see `docs/JTP_EVALUATION.md`.
 - Update phase status as work progresses: `pending` → `in_progress` → `complete`.
 - Re-read this plan before major architectural decisions.
 - Maintain strict invariant enforcement ($I_1 - I_8$) across all components.
